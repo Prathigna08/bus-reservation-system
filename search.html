@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BusX - Search Buses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0b0f1a;
+    color:white;
+}
+
+/* Background Video */
+
+#bgVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    z-index:-1;
+}
+
+/* Navbar */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#d4a373;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+/* Search Section */
+
+.search-section{
+    padding:40px 8%;
+}
+
+.search-box{
+    max-width:1200px;
+    margin:auto;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:50px;
+}
+
+.tag{
+    color:#d4a373;
+    letter-spacing:3px;
+}
+
+.search-box h1{
+    font-size:48px;
+    margin-top:15px;
+    margin-bottom:15px;
+    font-family:'Playfair Display',serif;
+}
+
+.search-box p{
+    color:#f9f8f8;
+    margin-bottom:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+}
+
+.form-group select,
+.form-group input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    
+}
+.form-group select option{
+    background:#0b0f1a;
+    color:white;
+}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:30px;
+}
+
+.filters label{
+    background:rgba(255,255,255,.08);
+    padding:12px 18px;
+    border-radius:40px;
+    cursor:pointer;
+}
+
+.search-btn{
+    margin-top:30px;
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:#d4a373;
+    color:black;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* Results */
+
+.results{
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.bus-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    overflow:hidden;
+    margin-bottom:30px;
+    transition:.3s;
+}
+
+.bus-card:hover{
+    transform:translateY(-6px);
+}
+
+.bus-image{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.bus-content{
+    padding:25px;
+}
+
+.bus-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.bus-name{
+    color:#d4a373;
+    font-size:28px;
+}
+
+.bus-type{
+    color:#cfcfcf;
+}
+
+.price{
+    font-size:28px;
+    font-weight:700;
+}
+
+.bus-details{
+    margin-top:20px;
+    line-height:2;
+}
+
+.amenities{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.amenities span{
+    background:rgba(255,255,255,.08);
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:14px;
+}
+
+.select-btn{
+    margin-top:20px;
+    padding:14px 25px;
+    border:none;
+    border-radius:12px;
+    background:#d4a373;
+    color:black;
+    font-weight:700;
+    cursor:pointer;
+}
+
+@media(max-width:900px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.bus-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="bgVideo">
+    <source src="https://cdn.coverr.co/videos/coverr-bus-driving-through-mountains-1578/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<header class="navbar">
+    <div class="logo">BusX</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<section class="search-section">
+
+<div class="search-box">
+
+<span class="tag">PREMIUM BUS SEARCH</span>
+
+<h1>Find Your Perfect Journey</h1>
+
+<p>Luxury bus travel with comfort, safety and premium amenities.</p>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>From</label>
+<select id="from">
+<option value="">Select City</option>
+<option>Hyderabad</option>
+<option>Bangalore</option>
+<option>Chennai</option>
+<option>Mumbai</option>
+<option>Pune</option>
+<option>Delhi</option>
+<option>Jaipur</option>
+<option>Kolkata</option>
+<option>Ahmedabad</option>
+<option>Vijayawada</option>
+<option>Visakhapatnam</option>
+<option>Tirupati</option>
+<option>Warangal</option>
+<option>Nagpur</option>
+<option>Goa</option>
+<option>Kochi</option>
+<option>Mysore</option>
+<option>Coimbatore</option>
+<option>Madurai</option>
+<option>Trivandrum</option>
+<option>Mangalore</option>
+<option>Hubli</option>
+<option>Surat</option>
+<option>Indore</option>
+<option>Lucknow</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>To</label>
+<select id="to">
+<option value="">Select City</option>
+<option>Bangalore</option>
+<option>Hyderabad</option>
+<option>Chennai</option>
+<option>Mumbai</option>
+<option>Pune</option>
+<option>Delhi</option>
+<option>Jaipur</option>
+<option>Kolkata</option>
+<option>Ahmedabad</option>
+<option>Vijayawada</option>
+<option>Visakhapatnam</option>
+<option>Tirupati</option>
+<option>Warangal</option>
+<option>Nagpur</option>
+<option>Goa</option>
+<option>Kochi</option>
+<option>Mysore</option>
+<option>Coimbatore</option>
+<option>Madurai</option>
+<option>Trivandrum</option>
+<option>Mangalore</option>
+<option>Hubli</option>
+<option>Surat</option>
+<option>Indore</option>
+<option>Lucknow</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Journey Date</label>
+<input type="date" id="journeyDate">
+</div>
+
+</div>
+
+<div class="filters">
+
+<label>
+<input type="checkbox" id="ac">
+❄️ AC
+</label>
+
+<label>
+<input type="checkbox" id="nonac">
+🌤️ Non AC
+</label>
+
+<label>
+<input type="checkbox" id="sleeper">
+🛏️ Sleeper
+</label>
+
+<label>
+<input type="checkbox" id="luxury">
+👑 Luxury
+</label>
+
+<label>
+<input type="checkbox" id="women">
+👩 Women Special
+</label>
+
+</div>
+<button class="search-btn" onclick="searchBuses()">
+Search Buses
+</button>
+
+</section>
+
+<div id="results" class="results"></div>
+
+<script>
+
+const buses = [
+
+{
+name:"Volvo Multi-Axle Sleeper",
+type:"Sleeper",
+from:"Hyderabad",
+to:"Bangalore",
+time:"09:00 PM",
+rating:"4.9",
+seats:"12 Seats Left",
+boarding:"MGBS Bus Stand",
+dropping:"Majestic Bus Stand",
+price:"₹1899",
+fare:1899,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["AC","Water Bottle","WiFi","Blanket","Charging Port"],
+amenities:["AC","Water Bottle","WiFi","Blanket","Charging Port"]
+},
+
+{
+name:"Premium AC Coach",
+type:"AC",
+from:"Hyderabad",
+to:"Bangalore",
+time:"08:00 PM",
+rating:"4.8",
+seats:"20 Seats Left",
+boarding:"Ameerpet",
+dropping:"Electronic City",
+price:"₹1499",
+fare:1499,
+image:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200",
+facilities:["Water Bottle","WiFi","Blanket"],
+amenities:["Water Bottle","WiFi","Blanket"]
+},
+
+{
+name:"Economy Express",
+type:"Non AC",
+from:"Hyderabad",
+to:"Bangalore",
+time:"07:00 PM",
+rating:"4.5",
+seats:"25 Seats Left",
+boarding:"LB Nagar",
+dropping:"Silk Board",
+price:"₹799",
+fare:799,
+image:"https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200",
+facilities:["Water Bottle"],
+amenities:["Water Bottle"]
+},
+
+{
+name:"Women Special Express",
+type:"Women Special",
+from:"Hyderabad",
+to:"Bangalore",
+time:"08:30 PM",
+rating:"4.8",
+seats:"15 Seats Left",
+boarding:"Ameerpet",
+dropping:"Electronic City",
+price:"₹1699",
+fare:1699,
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+facilities:["Women Crew","Sanitary Kit","Emergency Support","GPS"],
+amenities:["Women Crew","Sanitary Kit","Emergency Support","GPS"]
+},
+
+{
+name:"Executive Luxury Coach",
+type:"Luxury",
+from:"Hyderabad",
+to:"Chennai",
+time:"07:30 PM",
+rating:"4.9",
+seats:"10 Seats Left",
+boarding:"KPHB",
+dropping:"Koyambedu",
+price:"₹2499",
+fare:2499,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["Water Bottle","WiFi","Blanket","Snacks"],
+amenities:["Water Bottle","WiFi","Blanket","Snacks"]
+},
+
+{
+name:"Mumbai Luxury Sleeper",
+type:"Luxury Sleeper",
+from:"Mumbai",
+to:"Pune",
+time:"10:00 PM",
+rating:"4.8",
+seats:"18 Seats Left",
+boarding:"Dadar",
+dropping:"Swargate",
+price:"₹1999",
+fare:1999,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["WiFi","Snacks","Blanket","Water Bottle","GPS"],
+amenities:["WiFi","Blanket","Snacks","Water Bottle","GPS"]
+},
+
+{
+name:"Delhi Express AC",
+type:"AC",
+from:"Delhi",
+to:"Jaipur",
+time:"06:00 PM",
+rating:"4.7",
+seats:"22 Seats Left",
+boarding:"Kashmere Gate",
+dropping:"Sindhi Camp",
+price:"₹1299",
+fare:1299,
+image:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200",
+facilities:["AC","Water Bottle","Blanket","Charging port"],
+amenities:["AC","Water Bottle","Blanket","Charging Port"]
+},
+
+{
+name:"Goa Premium Luxury",
+type:"Luxury",
+from:"Goa",
+to:"Bangalore",
+time:"09:30 PM",
+rating:"4.9",
+seats:"14 Seats Left",
+boarding:"Panaji",
+dropping:"Majestic",
+price:"₹2299",
+fare:2299,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["WiFi","Blanket","Snacks","Water Bottle","GPS"],
+amenities:["WiFi","Blanket","Snacks","Water Bottle","GPS"]
+}
+,
+
+{
+name:"Royal Sleeper Express",
+type:"Sleeper",
+from:"Bangalore",
+to:"Hyderabad",
+time:"09:30 PM",
+rating:"4.8",
+seats:"16 Seats Left",
+boarding:"Majestic",
+dropping:"MGBS",
+price:"₹1899",
+fare:1899,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["Water Bottle","WiFi","Blanket"],
+amenities:["Water Bottle","WiFi","Blanket"]
+},
+
+{
+name:"GreenLine AC Coach",
+type:"AC",
+from:"Chennai",
+to:"Bangalore",
+time:"08:00 PM",
+rating:"4.7",
+seats:"22 Seats Left",
+boarding:"Koyambedu",
+dropping:"Majestic",
+price:"₹1399",
+fare:1399,
+image:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200",
+facilities:["Water Bottle","WiFi","Blanket"],
+amenities:["Water Bottle","WiFi","Blanket"]
+},
+
+{
+name:"Star Luxury Travels",
+type:"Luxury",
+from:"Hyderabad",
+to:"Mumbai",
+time:"07:00 PM",
+rating:"4.9",
+seats:"8 Seats Left",
+boarding:"Ameerpet",
+dropping:"Dadar",
+price:"₹2799",
+fare:2799,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["Water Bottle","WiFi","Blanket","Snacks"],
+amenities:["Water Bottle","WiFi","Blanket","Snacks"]
+},
+
+{
+name:"Express Non AC",
+type:"Non AC",
+from:"Bangalore",
+to:"Mysore",
+time:"06:00 PM",
+rating:"4.4",
+seats:"28 Seats Left",
+boarding:"Majestic",
+dropping:"Mysore Bus Stand",
+price:"₹499",
+fare:499,
+image:"https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200",
+facilities:["Water Bottle"],
+amenities:["Water Bottle"]
+},
+
+{
+name:"Luxury Night Rider",
+type:"Luxury",
+from:"Delhi",
+to:"Chandigarh",
+time:"10:00 PM",
+rating:"4.9",
+seats:"12 Seats Left",
+boarding:"Kashmere Gate",
+dropping:"Sector 17",
+price:"₹1999",
+fare:1999,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["Water Bottle","WiFi","Blanket","Snacks"],
+amenities:["Water Bottle","WiFi","Blanket","Snacks"]
+},
+
+{
+name:"South India Sleeper",
+type:"Sleeper",
+from:"Hyderabad",
+to:"Tirupati",
+time:"09:00 PM",
+rating:"4.8",
+seats:"18 Seats Left",
+boarding:"MGBS",
+dropping:"Tirupati Bus Stand",
+price:"₹1799",
+fare:1799,
+image:"https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1200",
+facilities:["Water Bottle","WiFi","Blanket"],
+amenities:["Water Bottle","WiFi","Blanket"]
+},
+
+{
+name:"Premium AC Deluxe",
+type:"AC",
+from:"Pune",
+to:"Mumbai",
+time:"08:30 PM",
+rating:"4.6",
+seats:"25 Seats Left",
+boarding:"Swargate",
+dropping:"Dadar",
+price:"₹1199",
+fare:1199,
+image:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200",
+facilities:["Water Bottle","WiFi","Blanket"],
+amenities:["Water Bottle","WiFi","Blanket"]
+},
+
+{
+name:"Women Elite Express",
+type:"Women Special",
+from:"Chennai",
+to:"Bangalore",
+time:"08:00 PM",
+rating:"4.9",
+seats:"20 Seats Left",
+boarding:"Koyambedu",
+dropping:"Electronic City",
+price:"₹1699",
+fare:1699,
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+facilities:["Women Crew","Emergency Support","Sanitary Kit"],
+amenities:["Women Crew","Emergency Support","Sanitary Kit"]
+}
+
+];
+function searchBuses(){
+
+let from = document.getElementById("from").value;
+let to = document.getElementById("to").value;
+let date = document.getElementById("journeyDate").value;
+
+let ac = document.getElementById("ac").checked;
+let nonac = document.getElementById("nonac").checked;
+let sleeper = document.getElementById("sleeper").checked;
+let luxury = document.getElementById("luxury").checked;
+let women = document.getElementById("women").checked;
+if(from === "" || to === "" || date === ""){
+    alert("Please select From, To and Journey Date");
+    return;
+}
+
+if(from === to){
+    alert("From and To locations cannot be the same");
+    return;
+}
+
+if(!ac && !nonac && !sleeper && !luxury && !women){
+    alert("Please select at least one bus type");
+    return;
+}
+
+let results = document.getElementById("results");
+
+results.innerHTML="";
+
+let filtered = buses.filter(bus=>{
+
+let routeMatch =
+bus.from === from &&
+bus.to === to;
+
+let typeMatch = true;
+
+if(ac)
+typeMatch = typeMatch && bus.type.includes("AC");
+
+if(nonac)
+typeMatch = typeMatch && bus.type.includes("Non AC");
+
+if(sleeper)
+typeMatch = typeMatch && bus.type.includes("Sleeper");
+
+if(luxury)
+typeMatch = typeMatch && bus.type.includes("Luxury");
+
+if(women)
+typeMatch = typeMatch && bus.type.includes("Women");
+
+return routeMatch && typeMatch;
+
+});
+
+
+if(filtered.length===0){
+
+results.innerHTML = `
+<h2 style="text-align:center;">
+No buses available for this route.
+</h2>
+`;
+
+return;
+}
+
+filtered.forEach(bus=>{
+
+results.innerHTML += `
+
+<div class="bus-card">
+
+<img src="${bus.image}" class="bus-image">
+
+<div class="bus-content">
+
+<div class="bus-header">
+
+<div>
+<h2 class="bus-name">${bus.name}</h2>
+<p class="bus-type">${bus.type}</p>
+<p>⭐ ${bus.rating}</p>
+</div>
+
+<div class="price">${bus.price}</div>
+
+</div>
+
+<div class="bus-details">
+
+<p>🚌 ${bus.from} → ${bus.to}</p>
+<p>⏰ Departure: ${bus.time}</p>
+<p>📍 Boarding: ${bus.boarding}</p>
+<p>📍 Dropping: ${bus.dropping}</p>
+<p style="color:#4ade80;">${bus.seats}</p>
+
+<div class="amenities">
+${bus.amenities.map(item=>`<span>${item}</span>`).join("")}
+</div>
+
+<button
+class="select-btn"
+onclick="
+localStorage.setItem('busFare','${bus.fare || 0}');
+localStorage.setItem('lowerFare','${bus.lowerFare || 0}');
+localStorage.setItem('upperFare','${bus.upperFare || 0}');
+localStorage.setItem('busName','${bus.name}');
+localStorage.setItem('busType','${bus.type}');
+localStorage.setItem('busFacilities','${bus.facilities.join(', ')}');
+window.location.href='seats.html';
+">
+Select Seats
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

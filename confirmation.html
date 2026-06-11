@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ticket Confirmation - BusX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b0f1a;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.ticket{
+width:950px;
+max-width:100%;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:40px;
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.success{
+font-size:70px;
+}
+
+.header h1{
+font-size:45px;
+font-family:'Playfair Display',serif;
+color:#d4a373;
+margin-top:10px;
+}
+
+.booking-id{
+margin-top:15px;
+display:inline-block;
+background:#d4a373;
+color:black;
+padding:10px 20px;
+border-radius:30px;
+font-weight:700;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:15px;
+}
+
+.card h2{
+color:#d4a373;
+margin-bottom:15px;
+}
+
+.card p{
+margin:10px 0;
+}
+
+.total{
+margin-top:30px;
+text-align:center;
+font-size:34px;
+font-weight:700;
+color:#22c55e;
+}
+
+.home-btn{
+width:100%;
+margin-top:30px;
+padding:18px;
+border:none;
+border-radius:15px;
+background:#d4a373;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+.home-btn:hover{
+opacity:.9;
+}
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ticket">
+
+<div class="header">
+
+<div class="success">🎫</div>
+
+<h1>Booking Confirmed</h1>
+
+<div class="booking-id" id="bookingId">
+BX000001
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Passenger Details</h2>
+
+<p><strong>Name:</strong> <span id="name"></span></p>
+
+<p><strong>Age:</strong> <span id="age"></span></p>
+
+<p><strong>Gender:</strong> <span id="gender"></span></p>
+
+<p><strong>Email:</strong> <span id="email"></span></p>
+
+<p><strong>Phone:</strong> <span id="phone"></span></p>
+
+</div>
+
+<div class="card">
+
+<h2>Journey Details</h2>
+
+<p><strong>Bus Name:</strong> <span id="busName"></span></p>
+
+<p><strong>Bus Type:</strong> <span id="busType"></span></p>
+
+<p><strong>Selected Seats:</strong> <span id="seats"></span></p>
+
+<p><strong>Passengers:</strong> <span id="count"></span></p>
+
+</div>
+
+</div>
+
+<div class="total">
+Total Paid: ₹<span id="fare"></span>
+</div>
+
+<button class="home-btn"
+onclick="window.location.href='index.html'">
+Back To Home
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("name").innerText =
+localStorage.getItem("passengerName") || "N/A";
+
+document.getElementById("age").innerText =
+localStorage.getItem("passengerAge") || "N/A";
+
+document.getElementById("gender").innerText =
+localStorage.getItem("passengerGender") || "N/A";
+
+document.getElementById("email").innerText =
+localStorage.getItem("passengerEmail") || "N/A";
+
+document.getElementById("phone").innerText =
+localStorage.getItem("passengerPhone") || "N/A";
+
+document.getElementById("busName").innerText =
+localStorage.getItem("busName") || "N/A";
+
+document.getElementById("busType").innerText =
+localStorage.getItem("busType") || "N/A";
+
+document.getElementById("seats").innerText =
+localStorage.getItem("selectedSeats") || "N/A";
+
+document.getElementById("count").innerText =
+localStorage.getItem("passengerCount") || "0";
+
+document.getElementById("fare").innerText =
+localStorage.getItem("ticketFare") || "0";
+
+document.getElementById("bookingId").innerText =
+"BX" + Math.floor(100000 + Math.random() * 900000);
+
+</script>
+
+</body>
+</html>

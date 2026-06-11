@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BusX - Passenger Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b0f1a;
+color:white;
+min-height:100vh;
+}
+
+#bgVideo{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+z-index:-1;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+.title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.title h1{
+font-size:50px;
+font-family:'Playfair Display',serif;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:25px;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:8px;
+}
+
+.input-group input,
+.input-group select{
+width:100%;
+padding:16px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:15px;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.next-btn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:15px;
+background:#d4a373;
+color:black;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+margin-top:20px;
+}
+
+.next-btn:hover{
+opacity:.9;
+}
+
+@media(max-width:768px){
+
+.row{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bgVideo">
+<source src="https://cdn.coverr.co/videos/coverr-bus-driving-through-mountains-1578/1080p.mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="title">
+<h1>Passenger Details</h1>
+<p>Enter traveller information</p>
+</div>
+
+<div class="card">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter Full Name">
+</div>
+
+<div class="row">
+
+<div class="input-group">
+<label>Age</label>
+<input type="number" id="age" placeholder="Enter Age">
+</div>
+
+<div class="input-group">
+<label>Gender</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter Email">
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter Mobile Number">
+</div>
+
+<button class="next-btn" onclick="continuePayment()">
+Continue To Payment
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function continuePayment(){
+
+const name =
+document.getElementById("name").value;
+
+const age =
+document.getElementById("age").value;
+
+const gender =
+document.getElementById("gender").value;
+
+const email =
+document.getElementById("email").value;
+
+const phone =
+document.getElementById("phone").value;
+
+if(
+name==="" ||
+age==="" ||
+email==="" ||
+phone==="")
+{
+alert("Please fill all fields");
+return;
+}
+
+localStorage.setItem("passengerName",name);
+localStorage.setItem("passengerAge",age);
+localStorage.setItem("passengerGender",gender);
+localStorage.setItem("passengerEmail",email);
+localStorage.setItem("passengerPhone",phone);
+
+window.location.href="payment.html";
+
+}
+
+</script>
+
+</body>
+</html>
